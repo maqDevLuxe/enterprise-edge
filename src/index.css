@@ -1,0 +1,149 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 220 20% 97%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 217 71% 18%;
+    --primary-foreground: 220 20% 97%;
+
+    --secondary: 215 25% 90%;
+    --secondary-foreground: 222 47% 11%;
+
+    --muted: 220 14% 92%;
+    --muted-foreground: 215 16% 47%;
+
+    --accent: 217 71% 30%;
+    --accent-foreground: 220 20% 97%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 220 13% 87%;
+    --input: 220 13% 87%;
+    --ring: 217 71% 18%;
+
+    --radius: 0.25rem;
+
+    /* Custom tokens */
+    --navy: 217 71% 18%;
+    --navy-light: 217 50% 28%;
+    --slate-dark: 220 20% 12%;
+    --slate-mid: 215 16% 47%;
+    --platinum: 220 20% 95%;
+    --platinum-light: 220 20% 97%;
+    --gold-accent: 42 78% 55%;
+    --surface-dark: 220 25% 8%;
+    --surface-navy: 217 60% 14%;
+  }
+
+  .dark {
+    --background: 220 25% 8%;
+    --foreground: 220 20% 95%;
+
+    --card: 220 25% 12%;
+    --card-foreground: 220 20% 95%;
+
+    --popover: 220 25% 12%;
+    --popover-foreground: 220 20% 95%;
+
+    --primary: 220 20% 95%;
+    --primary-foreground: 217 71% 18%;
+
+    --secondary: 217 32% 18%;
+    --secondary-foreground: 220 20% 95%;
+
+    --muted: 217 32% 18%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 217 32% 18%;
+    --accent-foreground: 220 20% 95%;
+
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217 32% 18%;
+    --input: 217 32% 18%;
+    --ring: 213 27% 84%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer components {
+  .section-dark {
+    @apply bg-surface-dark text-platinum;
+  }
+  .section-navy {
+    @apply bg-surface-navy text-platinum;
+  }
+  .section-light {
+    @apply bg-platinum-light text-foreground;
+  }
+  .container-narrow {
+    @apply max-w-7xl mx-auto px-6 lg:px-8;
+  }
+  .heading-xl {
+    @apply text-4xl md:text-5xl lg:text-6xl font-display font-bold tracking-wider uppercase leading-tight;
+  }
+  .heading-lg {
+    @apply text-3xl md:text-4xl font-display font-bold tracking-wider uppercase;
+  }
+  .heading-section {
+    @apply text-xs font-display tracking-[0.3em] uppercase text-gold-accent mb-4;
+  }
+  .body-lg {
+    @apply text-lg md:text-xl font-light leading-relaxed;
+  }
+  .card-corporate {
+    @apply border border-border/30 bg-card/5 backdrop-blur-sm p-8 transition-all duration-500 hover:border-gold-accent/40 hover:bg-card/10;
+  }
+  .btn-magnetic {
+    @apply relative inline-flex items-center gap-2 px-8 py-4 font-display text-xs tracking-[0.2em] uppercase transition-all duration-300 overflow-hidden;
+  }
+  .btn-primary-corporate {
+    @apply btn-magnetic bg-gold-accent text-surface-dark hover:bg-gold-accent/90 hover:shadow-[0_0_30px_hsl(42,78%,55%,0.3)];
+  }
+  .btn-outline-corporate {
+    @apply btn-magnetic border border-platinum/30 text-platinum hover:border-gold-accent hover:text-gold-accent;
+  }
+  .divider-gold {
+    @apply w-16 h-px bg-gold-accent;
+  }
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(220 25% 8%);
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(217 71% 18%);
+  border-radius: 3px;
+}
